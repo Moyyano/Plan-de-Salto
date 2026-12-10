@@ -201,7 +201,7 @@ nav button.on{color:var(--rim);background:var(--rim-soft)}
 const START = Date.UTC(2026,9,26)/864e5; // lunes 26 oct 2026
 const FASE1_SEMANAS = 16;
 // Fases por semanas: 1 = 1-16, 2 = 17-36, 3 = 37-52, 4 = margen (repite la fase 3)
-const FASES = {1:{de:1,a:16,n:"Fase 1 · Fuerza base"},2:{de:17,a:36,n:"Fase 2 · Fuerza y potencia"},3:{de:37,a:52,n:"Fase 3 · Llevarlo al aro"},4:{de:53,a:62,n:"Margen"}};
+const FASES = {1:{de:1,a:16,n:"Fase 1 · Fuerza base"},2:{de:17,a:36,n:"Fase 2 · Fuerza y potencia"},3:{de:37,a:52,n:"Fase 3 · Llevarlo al aro"},4:{de:53,a:62,n:"Fase 4 · Margen"}};
 const DESCARGA = [4,8,12,16, 20,24,28,32,36, 39,42,45,48,51, 55,58,61];
 const TESTS = [8,16, 24,36, 42,48,52, 56,60];
 const DIAS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
@@ -214,7 +214,7 @@ const ETAPAS = [
   {n:"Fase 1 · Fuerza base",d:"1 ene – 13 feb",de:Date.UTC(2027,0,1),a:Date.UTC(2027,1,13),txt:"Terminas la fuerza base, ya con barra olímpica, e isométricos."},
   {n:"Fase 2 · Fuerza y potencia",d:"14 feb – 4 jul",de:Date.UTC(2027,1,14),a:Date.UTC(2027,6,4),txt:"Series pesadas y cortas, ejercicios explosivos y pliometría intensa. Aquí más suele subir el salto."},
   {n:"Fase 3 · Llevarlo al aro",d:"5 jul – 24 oct",de:Date.UTC(2027,6,5),a:Date.UTC(2027,9,24),txt:"Menos gimnasio y muchos saltos reales a canasta. Intentos de mate."},
-  {n:"Margen",d:"25 oct – 31 dic",de:Date.UTC(2027,9,25),a:Date.UTC(2027,11,31),txt:"Colchón por lesiones o estancamientos. Si ya machacas, a mejorarlo y grabarlo bien."}
+  {n:"Fase 4 · Margen",d:"25 oct – 31 dic",de:Date.UTC(2027,9,25),a:Date.UTC(2027,11,31),txt:"Colchón por lesiones o estancamientos. Si ya machacas, a mejorarlo y grabarlo bien."}
 ].map(e=>({...e,de:e.de/864e5,a:e.a/864e5}));
 function etapaDe(n){return ETAPAS.find(e=>n>=e.de&&n<=e.a)}
 // Qué días salvar cuando no puedes ir todos
@@ -222,9 +222,10 @@ const C=["clave","Clave"], I=["imp","Importante"], O=["opc","Opcional"];
 const PRIO = {
   1:{1:C,3:C,4:I,2:O,5:O,6:O},
   2:{1:C,3:C,4:I,6:I,2:O,5:O},   // en la fase 2 el aro del sábado gana peso
-  3:{3:C,6:C,1:I,4:I,2:O,5:O}    // en la fase 3 mandan los días de aro
+  3:{3:C,6:C,1:I,4:I,2:O,5:O},   // en la fase 3 mandan los días de aro
+  4:{3:C,6:C,1:I,4:O,2:O,5:O}    // en el margen, el aro y no perder fuerza
 };
-const prioTag = (dow,fase=1) => {const p=PRIO[Math.min(Math.max(fase,1),3)][dow];return p?`<span class="tag ${p[0]}">${p[1]}</span>`:""};
+const prioTag = (dow,fase=1) => {const p=PRIO[Math.min(Math.max(fase,1),4)][dow];return p?`<span class="tag ${p[0]}">${p[1]}</span>`:""};
 const AVISO_ESTIRAR = "21:30";
 
 const SESIONES = {
@@ -343,7 +344,36 @@ const SESIONES3 = {
     {id:"palm",n:"Agarre: sujeta el balón con una mano",s:2,r:"20 s/mano"}]},
   0:SESIONES[0]
 };
-const sesionesDeFase = f => f>=3?SESIONES3:f===2?SESIONES2:SESIONES;
+/* Fase 4 · semanas 53-62 (25 oct – 31 dic): margen. Consolidar el mate o terminar de conseguirlo */
+const SESIONES4 = {
+  1:{t:"Fuerza de mantenimiento",corto:"Pierna A",nota:"Mantén la fuerza con poco volumen: el salto ya está construido, ahora no hay que perderlo.",ej:[
+    {id:"cal",n:"Calentamiento dinámico (pestaña Estirar)",r:"10 min"},
+    {id:"isoq",n:"Isométrico: empuja contra los seguros al máximo",s:3,r:"3 × 5 s"},
+    {id:"bsq",n:"Sentadilla con barra libre, pesada",s:3,r:"3",kg:1},
+    {id:"jsq",n:"Sentadilla con salto con barra ligera",s:3,r:"3",kg:1},
+    {id:"rdl",n:"Peso muerto rumano con barra",s:3,r:"5",kg:1},
+    {id:"calf",n:"Elevación de talones pesada",s:3,r:"8",kg:1}]},
+  2:SESIONES[2],
+  3:{t:"Aro: mates variados o tu escalón",corto:"Aro",nota:"Si ya machacas: prueba entradas distintas (a una pierna, a dos, a una mano, a dos). Si aún no: sigue con tu escalón de la escalera.",ej:[
+    {id:"cal",n:"Calentamiento completo + saltos progresivos",r:"15 min"},
+    {id:"depth",n:"Salto desde cajón, rebote rápido",s:3,r:"3"},
+    {id:"mates",n:"Mates o intentos con carrera, cambiando la entrada",r:"8-10 intentos"},
+    {id:"palm",n:"Agarre: sujeta el balón con una mano",s:3,r:"20 s/mano"}]},
+  4:{t:"Pierna B · Mantenimiento + core",corto:"Pierna B",ej:[
+    {id:"cal",n:"Calentamiento dinámico (pestaña Estirar)",r:"10 min"},
+    {id:"bulg",n:"Sentadilla búlgara",s:3,r:"4/pierna",kg:1},
+    {id:"hip",n:"Hip thrust con barra",s:3,r:"5",kg:1},
+    {id:"isosol",n:"Sóleo isométrico",s:3,r:"30 s",kg:1},
+    {id:"crunch",n:"Abdomen en polea alta, de rodillas",s:3,r:"12",kg:1},
+    {id:"pallof",n:"Pallof press en polea",s:3,r:"10/lado"}]},
+  5:SESIONES[5],
+  6:{t:"Aro: el mate del reto",corto:"Aro",nota:"Descansado y con buen calentamiento. Graba todos los intentos y quédate con el mejor: es el mate del reto.",ej:[
+    {id:"cal",n:"Calentamiento completo + saltos progresivos",r:"15 min"},
+    {id:"appr",n:"Saltos con carrera de aproximación, subiendo poco a poco",r:"4-6 saltos"},
+    {id:"mates",n:"Intentos de mate, grabándolos",r:"8-12 intentos"}]},
+  0:SESIONES[0]
+};
+const sesionesDeFase = f => f>=4?SESIONES4:f===3?SESIONES3:f===2?SESIONES2:SESIONES;
 
 /* Estiramientos: dinámico antes de saltar, estático después o por la noche */
 const EST = {
@@ -451,7 +481,7 @@ Object.assign(FIG,{
   bound:{h:[66,11],p:'<path d="M10 30 H24 M6 40 H22 M10 50 H24" class="ar"/>',s:[["f",62,18,54,26,48,20],["n",56,40,62,18],["hi",56,40,44,52,32,58],["n",56,40,72,40,70,56],["n",62,18,70,24,76,14]]},
   palm:{h:[57,13],p:'<circle cx="82" cy="40" r="8" class="ball"/>',s:[["n",56,46,56,22],["n",56,46,56,60,56,74],["n",56,22,68,27],["hi",68,27,80,31]]}
 });
-const ALIAS={cal:"skip",hoop:"appr",j2:"appr",j1:"slhop",sqt:"sq",isobulg:"bulg",pskip:"skip",stepx:"step"};
+const ALIAS={cal:"skip",hoop:"appr",j2:"appr",j1:"slhop",sqt:"sq",isobulg:"bulg",pskip:"skip",stepx:"step",mates:"appr"};
 function fig(id){const f=FIG[id]||FIG[ALIAS[id]];if(!f)return "";
   const orden={f:0,n:1,hi:2};
   const segs=f.s.slice().sort((a,b)=>orden[a[0]]-orden[b[0]]).map(([c,...xy])=>{let pts="";for(let i=0;i<xy.length;i+=2)pts+=xy[i]+","+xy[i+1]+" ";return `<polyline points="${pts.trim()}" class="${c}"/>`}).join("");
@@ -576,7 +606,8 @@ function renderHoy(){
   if(i.descarga&&!i.test) notas+=`<div class="note deload"><strong>Semana de descarga.</strong> Mismos ejercicios con la mitad de series y un 10 % menos de peso. El cuerpo asimila el trabajo de las 3 semanas anteriores.</div>`;
   if(i.test) notas+=`<div class="note test"><strong>Día de test.</strong> Descansado y bien calentado. Al terminar, apunta los resultados en Progreso.</div>`;
   else if(i.testWeek&&i.dow!==0) notas+=`<div class="note test">Esta semana toca test de salto el sábado.</div>`;
-  if(i.inicioFase&&i.fase>1) notas+=`<div class="note test"><strong>Empieza ${esc(FASES[i.fase].n)}.</strong> ${i.fase===2?"Sesiones nuevas: más pesadas, más explosivas y con aro el sábado.":i.fase===3?"Menos gimnasio y más canasta: los días de aro pasan a ser los clave.":"Bloque extra de margen con las sesiones de la fase 3."} Pídele a Claude que la ajuste con tu último test.</div>`;
+  if(i.inicioFase&&i.fase>1) notas+=`<div class="note test"><strong>Empieza ${esc(FASES[i.fase].n)}.</strong> ${i.fase===2?"Sesiones nuevas: más pesadas, más explosivas y con aro el sábado.":i.fase===3?"Menos gimnasio y más canasta: los días de aro pasan a ser los clave.":"Dos meses para consolidar el mate (o terminar de conseguirlo) y grabar el mate del reto."} Pídele a Claude que la ajuste con tu último test.</div>`;
+  if(dnum(d)===RETO+RETO_DIAS-1) notas+=`<div class="note test"><strong>Día 365 de 365.</strong> Último día del reto. Pase lo que pase hoy, mira todo lo que has construido desde octubre.</div>`;
   if(s.nota) notas+=`<div class="note info">${esc(s.nota)}</div>`;
   const filas=s.ej.map(e=>{const v=ex[e.id]||{};
     return `<div class="ex ill2" data-ex="${e.id}">
@@ -679,7 +710,10 @@ function renderPlan(){
     <li>Isométricos desde la semana 9 (21 dic): empuje contra los seguros el lunes; sóleo y búlgara el jueves.</li>
     <li>Objetivo al final de la fase 1: sentadilla con barra libre de 100-110 kg.</li>`:faseVer===2?`<li>Sentadilla pesada a 5 × 3 y saltos con barra ligera: la fuerza se convierte en velocidad.</li>
     <li>Saltos desde cajón y con carrera siempre al máximo y descansado: si la altura baja, para.</li>
-    <li>Busca ya la canasta para el sábado; en julio será imprescindible.</li>`:`<li>Sube la escalera del mate en orden: tocar el aro, agarrarlo, pelota de tenis, balón pequeño, balón de baloncesto.</li>
+    <li>Busca ya la canasta para el sábado; en julio será imprescindible.</li>`:faseVer>=4?`<li>Si ya machacas: haz el mate más fácil y repetible, y prueba entradas distintas.</li>
+    <li>Si aún no: sigue tu escalón de la escalera y pídele a Claude revisar qué falta (fuerza, técnica o peso).</li>
+    <li>Navidad cae en semana de descarga: aprovecha para descansar.</li>
+    <li>El sábado, graba todos los intentos: de ahí sale el mate del reto.</li>`:`<li>Sube la escalera del mate en orden: tocar el aro, agarrarlo, pelota de tenis, balón pequeño, balón de baloncesto.</li>
     <li>Mide cuánto tocas en cada test para ver cuánto te falta.</li>
     <li>Graba cada intento: cada escalón es un hito del reto.</li>`}</ul></section></div>`;
   bindAvisos();
