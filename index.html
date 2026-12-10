@@ -249,7 +249,7 @@ const SESIONES = {
     {id:"rope",n:"Comba",s:5,r:"1 min"},
     {id:"pogo",n:"Saltitos de tobillo (pogos)",s:3,r:"15"},
     {id:"appr",n:"Saltos con carrera al 80-90 %, cuidando el último paso",r:"6-8 saltos"},
-    {id:"slhop",n:"Saltos a una pierna, bajos y controlados",s:3,r:"5/pierna"},
+    {id:"pskip",n:"Skipping en altura (power skips): rodilla arriba y brazo contrario arriba",s:3,r:"6/pierna"},
     {id:"wall",n:"Sentadilla en pared (tendón)",s:3,r:"45 s"}]},
   4:{t:"Pierna B · Unilateral + core",corto:"Pierna B",ej:[
     {id:"cal",n:"Calentamiento dinámico (pestaña Estirar)",r:"10 min"},
@@ -286,8 +286,9 @@ const TEST = {t:"Test de salto",corto:"TEST",ej:[
 const SESIONES2 = {
   1:{t:"Fuerza máxima y potencia",corto:"Pierna A",nota:"Sentadilla pesada: 5 × 3 con el peso con el que te quedarían 2 repeticiones. Cuando salgan todas limpias, +2,5 kg. La sentadilla con salto, explosiva: lo importante es la velocidad, no el peso.",ej:[
     {id:"cal",n:"Calentamiento dinámico (pestaña Estirar) + 3 saltos suaves con carrera",r:"10 min"},
+    {id:"box",n:"Salto a caja (~50 cm), aterriza suave",s:3,r:"3"},
     {id:"jsq",n:"Sentadilla con salto con barra ligera (20-30 kg)",s:4,r:"3",kg:1},
-    {id:"isoq",n:"Isométrico: empuja contra los seguros al máximo (¼ de sentadilla)",s:3,r:"3 × 5 s"},
+    {id:"isoq",n:"Isométrico: empuja contra los seguros al máximo",s:3,r:"3 × 5 s"},
     {id:"bsq",n:"Sentadilla con barra libre, pesada",s:5,r:"3",kg:1},
     {id:"rdl",n:"Peso muerto rumano con barra",s:4,r:"5",kg:1},
     {id:"calf",n:"Elevación de talones pesada",s:4,r:"8",kg:1}]},
@@ -297,14 +298,17 @@ const SESIONES2 = {
     {id:"pogo",n:"Saltitos de tobillo (pogos)",s:3,r:"15"},
     {id:"depth",n:"Salto desde cajón: déjate caer y rebota hacia arriba al momento (30-40 cm)",s:4,r:"4"},
     {id:"appr",n:"Saltos con carrera al máximo",r:"6-8 saltos"},
+    {id:"slappr",n:"Saltos con carrera corta de 3 pasos, batiendo con una pierna",s:3,r:"3/pierna"},
     {id:"bound",n:"Zancadas saltadas, largas y alternando",s:3,r:"6 apoyos"},
     {id:"pskip",n:"Skipping en altura (power skips)",s:3,r:"6/pierna"}]},
   4:{t:"Pierna B · Potencia unilateral + core",corto:"Pierna B",ej:[
     {id:"cal",n:"Calentamiento dinámico (pestaña Estirar)",r:"10 min"},
+    {id:"slbox",n:"Salto a cajón bajo (~30 cm) a una pierna, cae encima y baja andando",s:3,r:"4/pierna"},
     {id:"stepx",n:"Subida a cajón explosiva, terminando con un salto",s:3,r:"5/pierna",kg:1},
     {id:"bulg",n:"Sentadilla búlgara pesada",s:4,r:"5/pierna",kg:1},
     {id:"hip",n:"Hip thrust con barra",s:4,r:"6",kg:1},
     {id:"slrdl",n:"Peso muerto rumano a una pierna",s:3,r:"6/pierna",kg:1},
+    {id:"isosplit",n:"Isométrico en zancada: empuja contra los seguros, rodilla de delante como en la batida",s:3,r:"3 × 5 s/pierna"},
     {id:"isosol",n:"Sóleo isométrico con más carga",s:3,r:"30 s",kg:1},
     {id:"crunch",n:"Abdomen en polea alta, de rodillas",s:3,r:"12",kg:1},
     {id:"pallof",n:"Pallof press en polea",s:3,r:"10/lado"}]},
@@ -479,9 +483,10 @@ Object.assign(FIG,{
   jsq:{h:[64,9],p:BARRA(17)+'<path d="M96 62 V36" class="ar"/><path d="M93 40 L96 36 L99 40" class="ar2"/>',s:[["n",60,40,60,18],["hi",60,40,62,53],["n",62,53,60,64,64,67],["n",60,18,52,24,54,17]]},
   depth:{h:[63,22],p:'<rect x="8" y="48" width="26" height="26" class="st"/><path d="M28 42 Q44 38 50 60" class="ar"/><path d="M82 66 V38" class="ar"/><path d="M79 42 L82 38 L85 42" class="ar2"/>',s:[["f",54,52,64,62,58,74],["n",54,52,60,30],["hi",54,52,66,60],["n",66,60,60,74],["n",60,30,52,40,46,46]]},
   bound:{h:[66,11],p:'<path d="M10 30 H24 M6 40 H22 M10 50 H24" class="ar"/>',s:[["f",62,18,54,26,48,20],["n",56,40,62,18],["hi",56,40,44,52,32,58],["n",56,40,72,40,70,56],["n",62,18,70,24,76,14]]},
+  isosplit:{h:[63,16],p:'<line x1="22" y1="4" x2="22" y2="74" class="pr"/><line x1="104" y1="4" x2="104" y2="74" class="pr"/><line x1="14" y1="15" x2="30" y2="15" class="bar"/><line x1="96" y1="15" x2="112" y2="15" class="bar"/>'+BARRA(24)+'<path d="M114 50 V30" class="ar"/><path d="M111 34 L114 30 L117 34" class="ar2"/>',s:[["f",58,46,48,60,36,72],["n",58,46,60,24],["hi",58,46,72,56],["n",72,56,70,74],["n",60,24,52,31,54,24]]},
   palm:{h:[57,13],p:'<circle cx="82" cy="40" r="8" class="ball"/>',s:[["n",56,46,56,22],["n",56,46,56,60,56,74],["n",56,22,68,27],["hi",68,27,80,31]]}
 });
-const ALIAS={cal:"skip",hoop:"appr",j2:"appr",j1:"slhop",sqt:"sq",isobulg:"bulg",pskip:"skip",stepx:"step",mates:"appr"};
+const ALIAS={cal:"skip",hoop:"appr",j2:"appr",j1:"slhop",sqt:"sq",isobulg:"bulg",pskip:"skip",stepx:"step",mates:"appr",slappr:"slhop",slbox:"box"};
 function fig(id){const f=FIG[id]||FIG[ALIAS[id]];if(!f)return "";
   const orden={f:0,n:1,hi:2};
   const segs=f.s.slice().sort((a,b)=>orden[a[0]]-orden[b[0]]).map(([c,...xy])=>{let pts="";for(let i=0;i<xy.length;i+=2)pts+=xy[i]+","+xy[i+1]+" ";return `<polyline points="${pts.trim()}" class="${c}"/>`}).join("");
@@ -506,6 +511,8 @@ function sesionDe(d){
   if(i.antes) return {t:"Aún no has empezado",corto:"—",ej:[],nota:"El plan empieza el lunes 26 de octubre."};
   const base=i.test?TEST:sesionesDeFase(i.fase)[i.dow];
   let ej=base.ej.map(e=>({...e})), nota=base.nota;
+  // Fase 2: el isométrico del lunes alterna ángulo cada semana
+  if(!i.test&&i.fase===2&&i.dow===1) ej=ej.map(e=>e.id==="isoq"?{...e,n:e.n+(i.week%2?" · ¼ de sentadilla (rodilla como en la batida)":" · un poco más abajo (rodilla a unos 110°)")}:e);
   if(!i.test&&i.fase===1){
     // Desde el 6 de enero de 2027: sentadilla con barra olímpica en los soportes
     if(i.dow===1&&dnum(d)>=BARRA_LIBRE){
