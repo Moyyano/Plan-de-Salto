@@ -122,6 +122,20 @@ textarea{width:100%;min-height:64px;padding:10px;border:1px solid var(--line);bo
 .tag.deload{background:var(--deload-soft);color:var(--deload)}
 .tag.test{background:var(--rim-soft);color:var(--rim)}
 .tag.carga{background:var(--bg);color:var(--muted)}
+.tag.clave{background:var(--rim-soft);color:var(--rim)}
+.tag.imp{background:var(--deload-soft);color:var(--deload)}
+.tag.opc{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.shead .lbl .tag{margin-left:6px;vertical-align:1px}
+.tpl.prio{grid-template-columns:52px 1fr;align-items:center}
+.tpl.prio .tag{margin-left:4px}
+.etapas{display:flex;flex-direction:column}
+.etapa{padding:10px 0 10px 14px;border-left:3px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.etapa.cur{border-left-color:var(--rim)}
+.etapa.hecha{opacity:.55}
+.etapa .ehead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.etapa .ehead strong{font-family:var(--display);font-size:19px}
+.etapa .d{color:var(--muted);font-size:14px}
+.etapa p{margin:0;font-size:15px;color:var(--muted)}
 .tag.ok{background:var(--ok-soft);color:var(--ok)}
 .tpl{display:grid;grid-template-columns:44px 1fr;gap:6px 12px;font-size:15px}
 .tpl b{font-family:var(--display);letter-spacing:.06em;color:var(--muted)}
@@ -173,13 +187,27 @@ const START = Date.UTC(2026,9,26)/864e5; // lunes 26 oct 2026
 const FASE1_SEMANAS = 16, DESCARGA = [4,8,12,16], TESTS = [8,16];
 const DIAS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
 const RIM = 305, MATE = 320;
+const BARRA_LIBRE = Date.UTC(2027,0,6)/864e5, ISO_DESDE = 9;
+// Reto de 365 días: del 1 de enero al 31 de diciembre de 2027
+const RETO = Date.UTC(2027,0,1)/864e5, RETO_DIAS = 365;
+const ETAPAS = [
+  {n:"Pretemporada",d:"Hasta el 31 dic",de:Date.UTC(2026,9,26),a:Date.UTC(2026,11,31),txt:"La base desde octubre. El test del 19 de diciembre es tu punto de partida."},
+  {n:"Fase 1 · Fuerza base",d:"1 ene – 13 feb",de:Date.UTC(2027,0,1),a:Date.UTC(2027,1,13),txt:"Terminas la fuerza base, ya con barra olímpica, e isométricos."},
+  {n:"Fase 2 · Fuerza y potencia",d:"14 feb – 4 jul",de:Date.UTC(2027,1,14),a:Date.UTC(2027,6,4),txt:"Series pesadas y cortas, ejercicios explosivos y pliometría intensa. Aquí más suele subir el salto."},
+  {n:"Fase 3 · Llevarlo al aro",d:"5 jul – 24 oct",de:Date.UTC(2027,6,5),a:Date.UTC(2027,9,24),txt:"Menos gimnasio y muchos saltos reales a canasta. Intentos de mate."},
+  {n:"Margen",d:"25 oct – 31 dic",de:Date.UTC(2027,9,25),a:Date.UTC(2027,11,31),txt:"Colchón por lesiones o estancamientos. Si ya machacas, a mejorarlo y grabarlo bien."}
+].map(e=>({...e,de:e.de/864e5,a:e.a/864e5}));
+function etapaDe(n){return ETAPAS.find(e=>n>=e.de&&n<=e.a)}
+// Qué días salvar cuando no puedes ir todos
+const PRIO = {1:["clave","Clave"],3:["clave","Clave"],4:["imp","Importante"],2:["opc","Opcional"],5:["opc","Opcional"],6:["opc","Opcional"]};
+const prioTag = dow => PRIO[dow]?`<span class="tag ${PRIO[dow][0]}">${PRIO[dow][1]}</span>`:"";
 const AVISO_ESTIRAR = "21:30";
 
 const SESIONES = {
-  1:{t:"Pierna A · Fuerza",corto:"Pierna A",ej:[
+  1:{t:"Pierna A · Fuerza",corto:"Pierna A",nota:"Sentadilla: cuando completes las 4 series limpias y sientas que te quedaban 2 repeticiones, sube 2,5 kg el lunes siguiente. Si una semana no lo completas, repite ese peso.",ej:[
     {id:"cal",n:"Calentamiento dinámico (pestaña Estirar) + 3 saltos suaves con carrera",r:"10 min"},
     {id:"box",n:"Salto a caja o banco (~50 cm), aterriza suave",s:3,r:"4"},
-    {id:"sq",n:"Sentadilla en multipower",s:4,r:"6",kg:1},
+    {id:"sq",n:"Sentadilla en multipower",s:4,r:"5",kg:1},
     {id:"rdl",n:"Peso muerto rumano en multipower",s:3,r:"8",kg:1},
     {id:"bulg",n:"Sentadilla búlgara con mancuernas",s:3,r:"8/pierna",kg:1},
     {id:"calf",n:"Elevación de talones",s:3,r:"12",kg:1},
@@ -322,7 +350,13 @@ Object.assign(FIG,{
   bayes:{h:[64,13],p:'<line x1="10" y1="40" x2="10" y2="74" class="pr"/>'+POLEA(14,68)+CABLE(62,24,14,68),s:[["f",60,46,52,60,50,74],["n",60,46,62,22],["n",60,46,66,60,70,74],["hi",62,22,54,34],["n",54,34,62,24]]},
   hammer:{h:[57,13],p:'<line x1="106" y1="40" x2="106" y2="74" class="pr"/>'+POLEA(102,70)+CABLE(68,28,102,70),s:[["n",56,46,56,22],["n",56,46,56,60,56,74],["n",56,22,58,36],["hi",58,36,68,28]]}
 });
-const ALIAS={cal:"skip",hoop:"appr",j2:"appr",j1:"slhop",sqt:"sq"};
+/* Barra libre e isométricos */
+Object.assign(FIG,{
+  bsq:{h:[66,25],p:'<line x1="12" y1="30" x2="12" y2="74" class="pr"/><line x1="8" y1="34" x2="16" y2="34" class="pr"/><line x1="112" y1="30" x2="112" y2="74" class="pr"/><line x1="108" y1="34" x2="116" y2="34" class="pr"/>'+BARRA(31),s:[["n",52,54,62,32],["hi",52,54,72,60],["n",72,60,62,74],["n",62,32,54,40,56,31]]},
+  isoq:{h:[65,16],p:'<line x1="22" y1="4" x2="22" y2="74" class="pr"/><line x1="104" y1="4" x2="104" y2="74" class="pr"/><line x1="14" y1="15" x2="30" y2="15" class="bar"/><line x1="96" y1="15" x2="112" y2="15" class="bar"/>'+BARRA(24)+'<path d="M114 50 V30" class="ar"/><path d="M111 34 L114 30 L117 34" class="ar2"/>',s:[["n",58,46,62,24],["hi",58,46,70,58],["n",70,58,64,74],["n",62,24,54,31,56,24]]},
+  isosol:{h:[47,20],p:BANCO(28,56,52)+'<circle cx="62" cy="44" r="6" class="plc"/><path d="M80 72 V58" class="ar"/><path d="M77 62 L80 58 L83 62" class="ar2"/>',s:[["n",44,50,46,28],["n",44,50,62,50],["hi",62,50,64,66],["n",64,66,70,74],["n",46,28,54,38,60,44]]}
+});
+const ALIAS={cal:"skip",hoop:"appr",j2:"appr",j1:"slhop",sqt:"sq",isobulg:"bulg"};
 function fig(id){const f=FIG[id]||FIG[ALIAS[id]];if(!f)return "";
   const orden={f:0,n:1,hi:2};
   const segs=f.s.slice().sort((a,b)=>orden[a[0]]-orden[b[0]]).map(([c,...xy])=>{let pts="";for(let i=0;i<xy.length;i+=2)pts+=xy[i]+","+xy[i+1]+" ";return `<polyline points="${pts.trim()}" class="${c}"/>`}).join("");
@@ -345,9 +379,22 @@ function sesionDe(d){
   const i=info(d);
   if(i.antes) return {t:"Aún no has empezado",corto:"—",ej:[],nota:"El plan empieza el lunes 26 de octubre."};
   const base=i.test?TEST:SESIONES[i.dow];
-  let ej=base.ej.map(e=>({...e}));
+  let ej=base.ej.map(e=>({...e})), nota=base.nota;
+  if(!i.test){
+    // Desde el 6 de enero de 2027: sentadilla con barra olímpica en los soportes
+    if(i.dow===1&&dnum(d)>=BARRA_LIBRE){
+      ej=ej.map(e=>e.id==="sq"?{...e,id:"bsq",n:"Sentadilla con barra libre en los soportes"}:e);
+      if(dnum(d)<BARRA_LIBRE+14) nota="Primeras 2 semanas con barra libre: 65-70 kg para aprender la técnica. Pesarás menos que en el multipower y es normal. Después sube 2,5 kg cada lunes mientras salga limpio.";
+    }
+    // Isométricos desde la semana 9
+    if(i.week>=ISO_DESDE&&i.dow===1){const k=ej.findIndex(e=>e.id==="box");ej.splice(k+1,0,
+      {id:"isoq",n:"Isométrico: empuja la barra contra los seguros (¼ de sentadilla)",s:3,r:"3 × 5 s"})}
+    if(i.week>=ISO_DESDE&&i.dow===4){const k=ej.findIndex(e=>e.id==="slcalf");ej.splice(k+1,0,
+      {id:"isosol",n:"Sóleo isométrico en multipower, rodillas dobladas",s:3,r:"30 s",kg:1},
+      {id:"isobulg",n:"Búlgara isométrica, rodilla de delante a 90°",s:3,r:"30 s/pierna",kg:1})}
+  }
   if(i.descarga&&!i.test) ej=ej.map(e=>e.s?{...e,sOrig:e.s,s:Math.max(1,Math.ceil(e.s/2))}:e);
-  return {...base,ej};
+  return {...base,ej,nota};
 }
 function proximoTest(d){
   for(const w of TESTS){const td=fromStart((w-1)*7+5); if(dnum(td)>=dnum(d)) return td;}
@@ -397,8 +444,17 @@ function renderBoard(){
     if(pt&&!i.testWeek){const dias=dnum(pt)-dnum(hoy);chips+=`<span class="chip normal">Próximo test en ${dias} días</span>`}
   }
   chips+=`<span class="chip normal">Estirar a las ${AVISO_ESTIRAR}</span>`;
-  $("board").innerHTML=`<div><div class="lbl">Semana</div><div class="big">${String(sem).padStart(2,"0")}<small> / ${total}</small></div></div>
-  <div class="right"><div class="lbl">Camino al mate</div><div class="fase">${i.fase===2?"Fase 2":"Fase 1 · Fuerza base"}</div></div>
+  const n=dnum(hoy), diaReto=n-RETO+1, etapa=etapaDe(n);
+  let izq;
+  if(diaReto>=1&&diaReto<=RETO_DIAS){
+    izq=`<div class="lbl">Reto</div><div class="big">Día ${diaReto}<small> / ${RETO_DIAS}</small></div>`;
+    chips=`<span class="chip normal">Semana ${String(sem).padStart(2,"0")}</span>`+chips;
+  }else{
+    izq=`<div class="lbl">Semana</div><div class="big">${String(sem).padStart(2,"0")}<small> / ${total}</small></div>`;
+    if(diaReto<1) chips=`<span class="chip test">El reto empieza en ${1-diaReto} ${1-diaReto===1?"día":"días"}</span>`+chips;
+  }
+  $("board").innerHTML=`<div>${izq}</div>
+  <div class="right"><div class="lbl">Camino al mate</div><div class="fase">${etapa?esc(etapa.n):i.fase===2?"Fase 2":"Fase 1 · Fuerza base"}</div></div>
   <div class="chips">${chips}</div>`;
 }
 
@@ -431,7 +487,7 @@ function renderHoy(){
       <button id="next" aria-label="Día siguiente">›</button></div>
     <div class="strip">${strip}</div>
     <section class="session">
-      <div class="shead"><div class="lbl">Sesión</div><h3>${esc(s.t)}</h3>${notas}</div>
+      <div class="shead"><div class="lbl">Sesión ${i.test||i.antes?"":prioTag(i.dow)}</div><h3>${esc(s.t)}</h3>${notas}</div>
       ${filas}
       ${conEj?`<div class="knee"><div class="lbl">Notas</div>
         <textarea id="notas" placeholder="Cómo te has sentido, técnica, sensaciones…">${esc(saved.notas||"")}</textarea></div>
@@ -486,16 +542,30 @@ function renderPlan(){
   for(let n=1;n<=FASE1_SEMANAS;n++){const a=fromStart((n-1)*7), b=fromStart((n-1)*7+6);
     const tags=(DESCARGA.includes(n)?'<span class="tag deload">Descarga</span>':'<span class="tag carga">Carga</span>')+(TESTS.includes(n)?' <span class="tag test">Test sáb</span>':"");
     w+=`<div class="wk ${n===hoyW?"cur":""}"><span class="n">S${String(n).padStart(2,"0")}</span><span class="d">${fmt(a,{day:"numeric",month:"short"})} – ${fmt(b,{day:"numeric",month:"short"})}</span><span>${tags}</span></div>`}
+  const hoyN=dnum(new Date());
+  const etapas=ETAPAS.map(e=>{const cur=hoyN>=e.de&&hoyN<=e.a, hecha=hoyN>e.a;
+    return `<div class="etapa ${cur?"cur":""} ${hecha?"hecha":""}"><div class="ehead"><strong>${esc(e.n)}</strong><span class="d">${esc(e.d)}</span>${cur?'<span class="tag test">Ahora</span>':""}</div><p>${esc(e.txt)}</p></div>`}).join("");
   $("view").innerHTML=`<div style="display:flex;flex-direction:column;gap:16px">
   ${avisosHTML()}${testsHTML()}
-  <section class="card"><div class="lbl">Fase 1 · semanas 1-16</div><h3>Fuerza base y aprender a saltar</h3>
-    <div class="tpl"><b>LUN</b><span>Pierna A · fuerza</span><b>MAR</b><span>Empuje: pecho, hombro y tríceps + core</span><b>MIÉ</b><span>Saltos y técnica (suave)</span><b>JUE</b><span>Pierna B · unilateral + core</span><b>VIE</b><span>Tirón: espalda y bíceps</span><b>SÁB</b><span>Opcional: sprints y aro</span><b>DOM</b><span>Descanso</span><b>DIARIO</b><span>Estiramientos de la noche, ${EST.noche.min} min</span></div></section>
+  <section class="card"><div class="lbl">Reto · 1 ene – 31 dic 2027</div><h3>Las etapas del año</h3>
+    <div class="etapas">${etapas}</div>
+    <p class="empty" style="margin:0">El objetivo es el primer mate hacia octubre. Noviembre y diciembre son margen.</p></section>
+  <section class="card"><div class="lbl">Semana tipo</div><h3>Qué toca cada día</h3>
+    <div class="tpl prio"><b>LUN</b><span>Pierna A · fuerza ${prioTag(1)}</span><b>MAR</b><span>Empuje: pecho, hombro y tríceps + core ${prioTag(2)}</span><b>MIÉ</b><span>Saltos y técnica ${prioTag(3)}</span><b>JUE</b><span>Pierna B · unilateral + core ${prioTag(4)}</span><b>VIE</b><span>Tirón: espalda y bíceps ${prioTag(5)}</span><b>SÁB</b><span>Sprints y aro ${prioTag(6)}</span><b>DOM</b><span>Descanso</span><b>DIARIO</b><span>Estiramientos de la noche, ${EST.noche.min} min</span></div>
+    <ul class="rules">
+      <li><strong>Si solo puedes 2 días:</strong> lunes (saltos al principio + pierna A) y jueves (técnica de salto + pierna B).</li>
+      <li><strong>3 días:</strong> lunes pierna A, miércoles saltos, viernes pierna B.</li>
+      <li><strong>4 días:</strong> añade un día de tren superior el martes, con lo mejor del empuje y del tirón.</li>
+      <li>Deja unas 48 horas entre días de pierna duros. Si te saltas el lunes, haz la pierna A el martes, saltos el jueves, y la B esa semana no.</li>
+      <li>Los saltos, siempre al principio y descansado.</li></ul></section>
   <section class="card"><h3>Calendario</h3><div class="weeks">${w}</div></section>
   <section class="card"><h3>Reglas</h3><ul class="rules">
     <li>Termina cada serie de fuerza con la sensación de que podrías hacer 2 repeticiones más.</li>
     <li>Cuando completes todas las series limpias, sube 2,5-5 kg la siguiente vez.</li>
     <li>Descarga (semanas 4, 8, 12 y 16): mitad de series y un 10 % menos de peso.</li>
-    <li>Objetivo al final: sentadilla de 100-110 kg, a ser posible con barra libre.</li></ul></section></div>`;
+    <li>Desde el 6 de enero, sentadilla con barra libre en los soportes: 2 semanas a 65-70 kg para la técnica y después a subir.</li>
+    <li>Isométricos desde la semana 9 (21 dic): empuje contra los seguros el lunes; sóleo y búlgara el jueves.</li>
+    <li>Objetivo al final de la fase 1: sentadilla con barra libre de 100-110 kg.</li></ul></section></div>`;
   bindAvisos();
 }
 
@@ -520,9 +590,11 @@ function renderProg(){
   const falta=mejor?`Te faltan <strong>${RIM-mejor} cm</strong> para tocar el aro y unos <strong>${MATE-mejor} cm</strong> para machacar.`:"Apunta tu primer test para ver cuánto te falta.";
   const rows=keys.slice().reverse().map(k=>{const t=tests[k];return `<tr><td>${fmt(new Date(k+"T12:00"),{day:"numeric",month:"short",year:"2-digit"})}</td><td>${t.alcance??"—"}</td><td>${t.salto2??"—"}</td><td>${t.salto1??"—"}</td><td>${t.sentadilla??"—"}</td></tr>`}).join("");
   const sk=Object.keys(sesiones).sort();
-  const sqW={};sk.forEach(k=>{const s=sesiones[k], v=s.ejercicios?.sq?.kg;if(v)sqW[s.semana]=Math.max(sqW[s.semana]||0,v)});
+  // Sentadilla por semana: multipower y barra libre por separado (la libre mueve menos peso)
+  const sqW={};sk.forEach(k=>{const s=sesiones[k], e=s.ejercicios||{};
+    for(const [id,col] of [["sq","smith"],["bsq","libre"]]){const v=e[id]?.kg;if(v){const r=sqW[s.semana]||(sqW[s.semana]={});r[col]=Math.max(r[col]||0,v)}}});
   const sqRows=Object.keys(sqW).map(Number).sort((a,b)=>a-b);
-  const sq=sqRows.length?`<div class="tablewrap"><table><thead><tr><th>Semana</th><th>Sentadilla (kg)</th></tr></thead><tbody>${sqRows.map(w=>`<tr><td>S${String(w).padStart(2,"0")}</td><td>${sqW[w]}</td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">Apunta los kilos de la sentadilla en Pierna A y verás aquí tu progresión.</p>`;
+  const sq=sqRows.length?`<div class="tablewrap"><table><thead><tr><th>Semana</th><th>Multipower (kg)</th><th>Barra libre (kg)</th></tr></thead><tbody>${sqRows.map(w=>`<tr><td>S${String(w).padStart(2,"0")}</td><td>${sqW[w].smith??"—"}</td><td>${sqW[w].libre??"—"}</td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">Apunta los kilos de la sentadilla en Pierna A y verás aquí tu progresión.</p>`;
   $("view").innerHTML=`<div style="display:flex;flex-direction:column;gap:16px">
   <section class="card"><div class="lbl">Último test</div><h3>¿Cuánto falta para el aro?</h3>${gaugeSVG(last)}<p style="margin:0">${falta}</p></section>
   <section class="card"><h3>Apuntar test</h3>
