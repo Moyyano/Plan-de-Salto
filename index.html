@@ -244,7 +244,8 @@ const SESIONES = {
     {id:"tri_bajo",n:"Extensión de tríceps sobre la cabeza desde polea baja",s:3,r:"12",kg:1},
     {id:"tri_alto",n:"Extensión de tríceps en polea alta",s:3,r:"12",kg:1},
     {id:"plank",n:"Plancha",s:3,r:"40 s"},
-    {id:"pallof",n:"Pallof press en polea",s:3,r:"10/lado"}]},
+    {id:"pallof",n:"Pallof press en polea",s:3,r:"10/lado"},
+    {id:"extrot",n:"Rotación externa en polea, codo pegado al cuerpo, peso muy ligero",s:2,r:"15/brazo",kg:1}]},
   3:{t:"Saltos y técnica",corto:"Saltos",ej:[
     {id:"rope",n:"Comba",s:5,r:"1 min"},
     {id:"pogo",n:"Saltitos de tobillo (pogos)",s:3,r:"15"},
@@ -267,7 +268,8 @@ const SESIONES = {
     {id:"pulldown",n:"Pull-down en polea con brazos rectos",s:3,r:"12",kg:1},
     {id:"hammer",n:"Curl martillo en polea con cuerda",s:3,r:"12",kg:1},
     {id:"latuni",n:"Jalón unilateral en polea",s:3,r:"10/brazo",kg:1},
-    {id:"revfly",n:"Cruce de poleas para hombro posterior",s:3,r:"15",kg:1}]},
+    {id:"revfly",n:"Cruce de poleas para hombro posterior",s:3,r:"15",kg:1},
+    {id:"pinch",n:"Agarre de pinza: sujeta dos discos lisos juntos con los dedos",s:3,r:"20-30 s",kg:1}]},
   6:{t:"Opcional: sprints y aro",corto:"Opcional",ej:[
     {id:"spr",n:"Sprints de 20 m",s:6,r:"20 m"},
     {id:"hoop",n:"Saltos a canasta si tienes pista (calidad, no cantidad)",r:"5-8 saltos"}],
@@ -484,6 +486,8 @@ Object.assign(FIG,{
   depth:{h:[63,22],p:'<rect x="8" y="48" width="26" height="26" class="st"/><path d="M28 42 Q44 38 50 60" class="ar"/><path d="M82 66 V38" class="ar"/><path d="M79 42 L82 38 L85 42" class="ar2"/>',s:[["f",54,52,64,62,58,74],["n",54,52,60,30],["hi",54,52,66,60],["n",66,60,60,74],["n",60,30,52,40,46,46]]},
   bound:{h:[66,11],p:'<path d="M10 30 H24 M6 40 H22 M10 50 H24" class="ar"/>',s:[["f",62,18,54,26,48,20],["n",56,40,62,18],["hi",56,40,44,52,32,58],["n",56,40,72,40,70,56],["n",62,18,70,24,76,14]]},
   isosplit:{h:[63,16],p:'<line x1="22" y1="4" x2="22" y2="74" class="pr"/><line x1="104" y1="4" x2="104" y2="74" class="pr"/><line x1="14" y1="15" x2="30" y2="15" class="bar"/><line x1="96" y1="15" x2="112" y2="15" class="bar"/>'+BARRA(24)+'<path d="M114 50 V30" class="ar"/><path d="M111 34 L114 30 L117 34" class="ar2"/>',s:[["f",58,46,48,60,36,72],["n",58,46,60,24],["hi",58,46,72,56],["n",72,56,70,74],["n",60,24,52,31,54,24]]},
+  extrot:{h:[60,10],p:'<line x1="10" y1="20" x2="10" y2="74" class="pr"/>'+POLEA(13,40)+CABLE(16,40,88,40)+'<path d="M76 30 Q86 32 90 38" class="ar"/>',s:[["n",60,17,60,44],["n",52,20,68,20],["n",54,44,66,44],["n",55,44,53,59,52,74],["n",65,44,67,59,68,74],["n",52,20,48,34,46,46],["n",68,20,70,34],["hi",70,34,88,40]]},
+  pinch:{h:[57,13],p:'<rect x="62" y="46" width="3" height="20" rx="1" class="db"/><rect x="66" y="46" width="3" height="20" rx="1" class="db"/>',s:[["n",56,46,56,22],["n",56,46,56,60,56,74],["n",56,22,58,36],["hi",58,36,64,48]]},
   palm:{h:[57,13],p:'<circle cx="82" cy="40" r="8" class="ball"/>',s:[["n",56,46,56,22],["n",56,46,56,60,56,74],["n",56,22,68,27],["hi",68,27,80,31]]}
 });
 const ALIAS={cal:"skip",hoop:"appr",j2:"appr",j1:"slhop",sqt:"sq",isobulg:"bulg",pskip:"skip",stepx:"step",mates:"appr",slappr:"slhop",slbox:"box"};
