@@ -60,6 +60,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .daynav button{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:10px;width:44px;height:44px;font-size:20px}
 .daynav .when{text-align:center;flex:1;min-width:0}
 .daynav .when h2{font-size:26px;text-transform:capitalize}
+.daynav .grp{display:flex;gap:4px}
+.daynav button.semb{width:36px;color:var(--muted)}
+.daynav .ahoy{width:auto;height:auto;padding:0;border:0;background:none;color:var(--rim);font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:400px){.daynav .when h2{font-size:22px}.daynav button{width:38px}.daynav button.semb{width:32px}}
 .strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .strip button{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
 .strip b{font-family:var(--display);font-size:12px;letter-spacing:.08em;color:var(--muted)}
@@ -482,9 +486,9 @@ function renderHoy(){
     </div>`}).join("");
   const conEj=s.ej.length>0;
   $("view").innerHTML=`<div style="display:flex;flex-direction:column;gap:12px">
-    <div class="daynav"><button id="prev" aria-label="Día anterior">‹</button>
-      <div class="when"><div class="lbl">${dnum(d)===hoyN?"Hoy":i.antes?"Antes del plan":"Semana "+i.week}</div><h2>${fmt(d,{weekday:"long",day:"numeric",month:"long"})}</h2></div>
-      <button id="next" aria-label="Día siguiente">›</button></div>
+    <div class="daynav"><span class="grp"><button id="prevw" class="semb" aria-label="Semana anterior">«</button><button id="prev" aria-label="Día anterior">‹</button></span>
+      <div class="when"><div class="lbl">${dnum(d)===hoyN?"Hoy":i.antes?"Antes del plan":"Semana "+i.week}${dnum(d)!==hoyN?' · <button class="ahoy" id="ahoy">Ir a hoy</button>':""}</div><h2>${fmt(d,{weekday:"long",day:"numeric",month:"long"})}</h2></div>
+      <span class="grp"><button id="next" aria-label="Día siguiente">›</button><button id="nextw" class="semb" aria-label="Semana siguiente">»</button></span></div>
     <div class="strip">${strip}</div>
     <section class="session">
       <div class="shead"><div class="lbl">Sesión ${i.test||i.antes?"":prioTag(i.dow)}</div><h3>${esc(s.t)}</h3>${notas}</div>
@@ -497,6 +501,8 @@ function renderHoy(){
       <strong>${EST.noche.t} · ${EST.noche.min} min</strong></div>
       <button class="btn ghost" id="go-est">Abrir</button></section></div>`;
   $("prev").onclick=()=>go(-1); $("next").onclick=()=>go(1);
+  $("prevw").onclick=()=>go(-7); $("nextw").onclick=()=>go(7);
+  const ah=$("ahoy"); if(ah) ah.onclick=()=>{sel=new Date();dirty=false;renderHoy()};
   $("go-est").onclick=()=>setTab("est");
   document.querySelectorAll(".strip button").forEach(b=>b.onclick=()=>{const [y,m,dd]=b.dataset.day.split("-").map(Number);sel=new Date(y,m-1,dd);dirty=false;renderHoy()});
   document.querySelectorAll(".kg input,#notas").forEach(x=>x.oninput=()=>dirty=true);
