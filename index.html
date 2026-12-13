@@ -232,6 +232,7 @@ const SESIONES = {
   1:{t:"Pierna A · Fuerza",corto:"Pierna A",nota:"Sentadilla: cuando completes las 4 series limpias y sientas que te quedaban 2 repeticiones, sube 2,5 kg el lunes siguiente. Si una semana no lo completas, repite ese peso.",ej:[
     {id:"cal",n:"Calentamiento dinámico (pestaña Estirar) + 3 saltos suaves con carrera",r:"10 min"},
     {id:"box",n:"Salto a caja o banco (~50 cm), aterriza suave",s:3,r:"4"},
+    {id:"cmj",n:"Salto vertical parado (CMJ): baja rápido, brazos atrás y salta al máximo",s:3,r:"3"},
     {id:"sq",n:"Sentadilla en multipower",s:4,r:"5",kg:1},
     {id:"rdl",n:"Peso muerto rumano en multipower",s:3,r:"8",kg:1},
     {id:"bulg",n:"Sentadilla búlgara con mancuernas",s:3,r:"8/pierna",kg:1},
@@ -244,7 +245,7 @@ const SESIONES = {
     {id:"incl",n:"Press banca inclinado",s:4,r:"8",kg:1},
     {id:"tri_bajo",n:"Extensión de tríceps sobre la cabeza desde polea baja",s:3,r:"12",kg:1},
     {id:"tri_alto",n:"Extensión de tríceps en polea alta",s:3,r:"12",kg:1},
-    {id:"plank",n:"Plancha",s:3,r:"40 s"},
+    {id:"wheel",n:"Rueda abdominal (de rodillas), sin hundir la zona lumbar",s:3,r:"8-12"},
     {id:"pallof",n:"Pallof press en polea",s:3,r:"10/lado"}]},
   3:{t:"Saltos y técnica",corto:"Saltos",ej:[
     {id:"rope",n:"Comba",s:5,r:"1 min"},
@@ -252,12 +253,12 @@ const SESIONES = {
     {id:"appr",n:"Saltos con carrera al 80-90 %, cuidando el último paso",r:"6-8 saltos"},
     {id:"pskip",n:"Skipping en altura (power skips): rodilla arriba y brazo contrario arriba",s:3,r:"6/pierna"},
     {id:"wall",n:"Sentadilla en pared (tendón)",s:3,r:"45 s"}]},
-  4:{t:"Pierna B · Unilateral + core",corto:"Pierna B",ej:[
+  4:{t:"Pierna B · Unilateral + core",corto:"Pierna B",nota:"Curl nórdico: sujeta los talones bajo la barra del multipower puesta baja, con algo blando debajo de las rodillas. Baja lo más lento que puedas y al final apóyate con las manos. Los primeros días dejará agujetas fuertes: es normal.",ej:[
     {id:"cal",n:"Calentamiento dinámico (pestaña Estirar)",r:"10 min"},
     {id:"step",n:"Subida a cajón alto con mancuernas",s:3,r:"6/pierna",kg:1},
     {id:"slrdl",n:"Peso muerto rumano a una pierna",s:3,r:"8/pierna",kg:1},
     {id:"hip",n:"Hip thrust en multipower",s:3,r:"8",kg:1},
-    {id:"curl",n:"Curl femoral en polea",s:3,r:"10",kg:1},
+    {id:"nordic",n:"Curl nórdico: bájate lo más lento que puedas",s:3,r:"5"},
     {id:"slcalf",n:"Elevación de talones a una pierna",s:3,r:"10",kg:1},
     {id:"crunch",n:"Abdomen en polea alta, de rodillas",s:3,r:"12",kg:1},
     {id:"pallof",n:"Pallof press en polea",s:3,r:"10/lado"}]},
@@ -289,6 +290,7 @@ const SESIONES2 = {
   1:{t:"Fuerza máxima y potencia",corto:"Pierna A",nota:"Sentadilla pesada: 5 × 3 con el peso con el que te quedarían 2 repeticiones. Cuando salgan todas limpias, +2,5 kg. La sentadilla con salto, explosiva: lo importante es la velocidad, no el peso.",ej:[
     {id:"cal",n:"Calentamiento dinámico (pestaña Estirar) + 3 saltos suaves con carrera",r:"10 min"},
     {id:"box",n:"Salto a caja (~50 cm), aterriza suave",s:3,r:"3"},
+    {id:"cmj",n:"Salto vertical parado (CMJ) al máximo",s:3,r:"3"},
     {id:"jsq",n:"Sentadilla con salto con barra ligera (20-30 kg)",s:4,r:"3",kg:1},
     {id:"isoq",n:"Isométrico: empuja contra los seguros al máximo",s:3,r:"3 × 5 s"},
     {id:"bsq",n:"Sentadilla con barra libre, pesada",s:5,r:"3",kg:1},
@@ -303,13 +305,13 @@ const SESIONES2 = {
     {id:"slappr",n:"Saltos con carrera corta de 3 pasos, batiendo con una pierna",s:3,r:"3/pierna"},
     {id:"bound",n:"Zancadas saltadas, largas y alternando",s:3,r:"6 apoyos"},
     {id:"pskip",n:"Skipping en altura (power skips)",s:3,r:"6/pierna"}]},
-  4:{t:"Pierna B · Potencia unilateral + core",corto:"Pierna B",ej:[
+  4:{t:"Pierna B · Potencia unilateral + core",corto:"Pierna B",nota:"Cargada: aprende primero con poco peso. Jump shrug (semanas 17-20), clean pull (21-24) y después hang power clean. Busca velocidad, no peso. Peso muerto convencional e hip thrust se alternan cada semana.",ej:[
     {id:"cal",n:"Calentamiento dinámico (pestaña Estirar)",r:"10 min"},
     {id:"slbox",n:"Salto a cajón bajo (~30 cm) a una pierna, cae encima y baja andando",s:3,r:"4/pierna"},
-    {id:"stepx",n:"Subida a cajón explosiva, terminando con un salto",s:3,r:"5/pierna",kg:1},
+    {id:"hpc",n:"Hang power clean desde encima de las rodillas, ligero y rápido",s:4,r:"3",kg:1},
     {id:"bulg",n:"Sentadilla búlgara pesada",s:4,r:"5/pierna",kg:1},
     {id:"hip",n:"Hip thrust con barra",s:4,r:"6",kg:1},
-    {id:"slrdl",n:"Peso muerto rumano a una pierna",s:3,r:"6/pierna",kg:1},
+    {id:"nordic",n:"Curl nórdico",s:3,r:"6"},
     {id:"isosplit",n:"Isométrico en zancada: empuja contra los seguros, rodilla de delante como en la batida",s:3,r:"3 × 5 s/pierna"},
     {id:"isosol",n:"Sóleo isométrico con más carga",s:3,r:"30 s",kg:1},
     {id:"crunch",n:"Abdomen en polea alta, de rodillas",s:3,r:"12",kg:1},
@@ -326,6 +328,7 @@ const SESIONES2 = {
 const SESIONES3 = {
   1:{t:"Fuerza de mantenimiento",corto:"Pierna A",nota:"Pesado pero poco: el objetivo es no perder fuerza, no subirla. Sales del gimnasio con energía.",ej:[
     {id:"cal",n:"Calentamiento dinámico (pestaña Estirar)",r:"10 min"},
+    {id:"cmj",n:"Salto vertical parado (CMJ) al máximo",s:3,r:"3"},
     {id:"isoq",n:"Isométrico: empuja contra los seguros al máximo",s:3,r:"3 × 5 s"},
     {id:"bsq",n:"Sentadilla con barra libre, pesada",s:3,r:"2-3",kg:1},
     {id:"jsq",n:"Sentadilla con salto con barra ligera",s:3,r:"3",kg:1},
@@ -338,8 +341,10 @@ const SESIONES3 = {
     {id:"palm",n:"Agarre: sujeta el balón con una mano",s:3,r:"20 s/mano"}]},
   4:{t:"Pierna B · Mantenimiento + core",corto:"Pierna B",ej:[
     {id:"cal",n:"Calentamiento dinámico (pestaña Estirar)",r:"10 min"},
+    {id:"hpc",n:"Hang power clean, ligero y rápido",s:3,r:"3",kg:1},
     {id:"bulg",n:"Sentadilla búlgara",s:3,r:"4/pierna",kg:1},
     {id:"hip",n:"Hip thrust con barra",s:3,r:"5",kg:1},
+    {id:"nordic",n:"Curl nórdico",s:2,r:"5"},
     {id:"isosol",n:"Sóleo isométrico",s:3,r:"30 s",kg:1},
     {id:"crunch",n:"Abdomen en polea alta, de rodillas",s:3,r:"12",kg:1},
     {id:"pallof",n:"Pallof press en polea",s:3,r:"10/lado"}]},
@@ -354,6 +359,7 @@ const SESIONES3 = {
 const SESIONES4 = {
   1:{t:"Fuerza de mantenimiento",corto:"Pierna A",nota:"Mantén la fuerza con poco volumen: el salto ya está construido, ahora no hay que perderlo.",ej:[
     {id:"cal",n:"Calentamiento dinámico (pestaña Estirar)",r:"10 min"},
+    {id:"cmj",n:"Salto vertical parado (CMJ) al máximo",s:3,r:"3"},
     {id:"isoq",n:"Isométrico: empuja contra los seguros al máximo",s:3,r:"3 × 5 s"},
     {id:"bsq",n:"Sentadilla con barra libre, pesada",s:3,r:"3",kg:1},
     {id:"jsq",n:"Sentadilla con salto con barra ligera",s:3,r:"3",kg:1},
@@ -367,8 +373,10 @@ const SESIONES4 = {
     {id:"palm",n:"Agarre: sujeta el balón con una mano",s:3,r:"20 s/mano"}]},
   4:{t:"Pierna B · Mantenimiento + core",corto:"Pierna B",ej:[
     {id:"cal",n:"Calentamiento dinámico (pestaña Estirar)",r:"10 min"},
+    {id:"hpc",n:"Hang power clean, ligero y rápido",s:3,r:"3",kg:1},
     {id:"bulg",n:"Sentadilla búlgara",s:3,r:"4/pierna",kg:1},
     {id:"hip",n:"Hip thrust con barra",s:3,r:"5",kg:1},
+    {id:"nordic",n:"Curl nórdico",s:2,r:"5"},
     {id:"isosol",n:"Sóleo isométrico",s:3,r:"30 s",kg:1},
     {id:"crunch",n:"Abdomen en polea alta, de rodillas",s:3,r:"12",kg:1},
     {id:"pallof",n:"Pallof press en polea",s:3,r:"10/lado"}]},
@@ -490,7 +498,16 @@ Object.assign(FIG,{
   pinch:{h:[57,13],p:'<rect x="62" y="46" width="3" height="20" rx="1" class="db"/><rect x="66" y="46" width="3" height="20" rx="1" class="db"/>',s:[["n",56,46,56,22],["n",56,46,56,60,56,74],["n",56,22,58,36],["hi",58,36,64,48]]},
   palm:{h:[57,13],p:'<circle cx="82" cy="40" r="8" class="ball"/>',s:[["n",56,46,56,22],["n",56,46,56,60,56,74],["n",56,22,68,27],["hi",68,27,80,31]]}
 });
-const ALIAS={cal:"skip",hoop:"appr",j2:"appr",j1:"slhop",sqt:"sq",isobulg:"bulg",pskip:"skip",stepx:"step",mates:"appr",slappr:"slhop",slbox:"box"};
+/* Ideas del plan antiguo: CMJ, nórdico, cargada, peso muerto y rueda */
+Object.assign(FIG,{
+  cmj:{h:[67,23],p:'<path d="M92 66 V36" class="ar"/><path d="M89 40 L92 36 L95 40" class="ar2"/>',s:[["n",56,52,64,30],["hi",56,52,70,58],["n",70,58,62,74],["n",64,30,56,40,46,46]]},
+  nordic:{h:[78,40],p:'<rect x="30" y="70" width="18" height="4" rx="1" class="st"/><line x1="8" y1="67" x2="30" y2="67" class="bar"/><path d="M84 30 Q100 40 100 58" class="ar"/><path d="M96 54 L100 58 L103 53" class="ar2"/>',s:[["n",40,71,20,72],["hi",40,71,54,59],["n",54,59,72,45],["n",72,45,80,55,86,64]]},
+  jshrug:{h:[61,13],p:BARRA(46)+'<path d="M104 30 V8" class="ar"/><path d="M101 12 L104 8 L107 12" class="ar2"/>',s:[["n",58,44,60,21],["hi",58,44,62,58],["n",62,58,58,68,60,73],["n",60,21,62,33,62,45]]},
+  dl:{h:[72,28],p:BARRA(67),s:[["n",46,48,66,34],["hi",46,48,64,58],["n",64,58,60,74],["n",66,34,66,50,66,66]]},
+  hpc:{h:[60,19],p:BARRA(28)+'<path d="M110 66 V38" class="ar"/><path d="M107 42 L110 38 L113 42" class="ar2"/>',s:[["n",54,50,60,27],["hi",54,50,68,58],["n",68,58,62,74],["n",60,27,70,32,66,28]]},
+  wheel:{h:[84,46],p:'<circle cx="94" cy="70" r="5" class="plc"/>',s:[["n",40,72,24,73],["n",40,72,50,58],["hi",50,58,78,52],["n",78,52,86,60,93,68]]}
+});
+const ALIAS={cpull:"jshrug",cal:"skip",hoop:"appr",j2:"appr",j1:"slhop",sqt:"sq",isobulg:"bulg",pskip:"skip",stepx:"step",mates:"appr",slappr:"slhop",slbox:"box"};
 function fig(id){const f=FIG[id]||FIG[ALIAS[id]];if(!f)return "";
   const orden={f:0,n:1,hi:2};
   const segs=f.s.slice().sort((a,b)=>orden[a[0]]-orden[b[0]]).map(([c,...xy])=>{let pts="";for(let i=0;i<xy.length;i+=2)pts+=xy[i]+","+xy[i+1]+" ";return `<polyline points="${pts.trim()}" class="${c}"/>`}).join("");
@@ -517,6 +534,12 @@ function sesionDe(d){
   let ej=base.ej.map(e=>({...e})), nota=base.nota;
   // Fase 2: el isométrico del lunes alterna ángulo cada semana
   if(!i.test&&i.fase===2&&i.dow===1) ej=ej.map(e=>e.id==="isoq"?{...e,n:e.n+(i.week%2?" · ¼ de sentadilla (rodilla como en la batida)":" · un poco más abajo (rodilla a unos 110°)")}:e);
+  // Fase 2, jueves: la cargada se aprende por pasos y el peso muerto convencional alterna con el hip thrust
+  if(!i.test&&i.fase===2&&i.dow===4) ej=ej.map(e=>{
+    if(e.id==="hpc"&&i.week<=20) return {...e,id:"jshrug",n:"Jump shrug: barra a medio muslo, estira la cadera de golpe y sube a puntillas, brazos rectos",s:3,r:"5"};
+    if(e.id==="hpc"&&i.week<=24) return {...e,id:"cpull",n:"Clean pull: desde el suelo, tirón explosivo hasta puntillas, sin recibir la barra",s:4,r:"3"};
+    if(e.id==="hip"&&i.week%2) return {...e,id:"dl",n:"Peso muerto convencional con barra",s:4,r:"4"};
+    return e;});
   if(!i.test&&i.fase===1){
     // Desde el 6 de enero de 2027: sentadilla con barra olímpica en los soportes
     if(i.dow===1&&dnum(d)>=BARRA_LIBRE){
@@ -524,7 +547,9 @@ function sesionDe(d){
       if(dnum(d)<BARRA_LIBRE+14) nota="Primeras 2 semanas con barra libre: 65-70 kg para aprender la técnica. Pesarás menos que en el multipower y es normal. Después sube 2,5 kg cada lunes mientras salga limpio.";
     }
     // Isométricos desde la semana 9
-    if(i.week>=ISO_DESDE&&i.dow===1){const k=ej.findIndex(e=>e.id==="box");ej.splice(k+1,0,
+    // Curl nórdico: las primeras semanas, menos series y repeticiones
+    if(i.dow===4&&i.week<12) ej=ej.map(e=>e.id==="nordic"?{...e,s:2,r:"4"}:e);
+    if(i.week>=ISO_DESDE&&i.dow===1){const k=ej.findIndex(e=>e.id==="cmj");ej.splice(k+1,0,
       {id:"isoq",n:"Isométrico: empuja la barra contra los seguros (¼ de sentadilla)",s:3,r:"3 × 5 s"})}
     if(i.week>=ISO_DESDE&&i.dow===4){const k=ej.findIndex(e=>e.id==="slcalf");ej.splice(k+1,0,
       {id:"isosol",n:"Sóleo isométrico en multipower, rodillas dobladas",s:3,r:"30 s",kg:1},
