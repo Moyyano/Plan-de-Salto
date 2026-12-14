@@ -208,7 +208,7 @@ const DIAS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
 const RIM = 305, MATE = 320;
 const BARRA_LIBRE = Date.UTC(2027,0,6)/864e5, ISO_DESDE = 9;
 // Caja de saltos: null mientras no la tengas; cuando llegue, pon la fecha, p. ej. Date.UTC(2027,0,8)/864e5
-const CAJA_DESDE = null;
+const CAJA_DESDE = Date.UTC(2027,0,6)/864e5;  // la caja llega el 6 de enero, con la barra
 // Reto de 365 días: del 1 de enero al 31 de diciembre de 2027
 const RETO = Date.UTC(2027,0,1)/864e5, RETO_DIAS = 365;
 const ETAPAS = [
