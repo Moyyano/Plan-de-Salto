@@ -207,6 +207,8 @@ const TESTS = [8,16, 24,36, 42,48,52, 56,60];
 const DIAS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
 const RIM = 305, MATE = 320;
 const BARRA_LIBRE = Date.UTC(2027,0,6)/864e5, ISO_DESDE = 9;
+// Caja de saltos: null mientras no la tengas; cuando llegue, pon la fecha, p. ej. Date.UTC(2027,0,8)/864e5
+const CAJA_DESDE = null;
 // Reto de 365 días: del 1 de enero al 31 de diciembre de 2027
 const RETO = Date.UTC(2027,0,1)/864e5, RETO_DIAS = 365;
 const ETAPAS = [
@@ -508,7 +510,7 @@ Object.assign(FIG,{
   skater:{h:[58,22],p:'<path d="M20 62 Q34 40 48 62" class="ar"/><path d="M44 58 L48 62 L49 56" class="ar2"/>',s:[["f",56,48,46,60,36,66],["n",56,48,58,30],["hi",56,48,66,60],["n",66,60,64,74],["n",58,30,48,40,46,46],["n",58,30,68,38,72,44]]},
   wheel:{h:[84,46],p:'<circle cx="94" cy="70" r="5" class="plc"/>',s:[["n",40,72,24,73],["n",40,72,50,58],["hi",50,58,78,52],["n",78,52,86,60,93,68]]}
 });
-const ALIAS={cpull:"jshrug",cal:"skip",hoop:"appr",j2:"appr",j1:"slhop",sqt:"sq",isobulg:"bulg",pskip:"skip",stepx:"step",mates:"appr",slappr:"slhop",slbox:"box"};
+const ALIAS={touch:"reach",cpull:"jshrug",cal:"skip",hoop:"appr",j2:"appr",j1:"slhop",sqt:"sq",isobulg:"bulg",pskip:"skip",stepx:"step",mates:"appr",slappr:"slhop",slbox:"box"};
 function fig(id){const f=FIG[id]||FIG[ALIAS[id]];if(!f)return "";
   const orden={f:0,n:1,hi:2};
   const segs=f.s.slice().sort((a,b)=>orden[a[0]]-orden[b[0]]).map(([c,...xy])=>{let pts="";for(let i=0;i<xy.length;i+=2)pts+=xy[i]+","+xy[i+1]+" ";return `<polyline points="${pts.trim()}" class="${c}"/>`}).join("");
@@ -542,6 +544,10 @@ function sesionDe(d){
     if(e.id==="hip"&&i.week%2) return {...e,id:"dl",n:"Peso muerto convencional con barra",s:4,r:"4"};
     return e;});
   if(!i.test&&i.fase===1){
+    // Sin caja de saltos: salto tocando una marca el lunes y subida al banco el jueves
+    if(CAJA_DESDE===null||dnum(d)<CAJA_DESDE) ej=ej.map(e=>
+      e.id==="box"?{...e,id:"touch",n:"Salto vertical parado tocando una marca alta en la pared (hasta que tengas la caja)"}:
+      e.id==="step"?{...e,n:"Subida al banco con mancuernas, banco contra la pared (hasta que tengas la caja)"}:e);
     // Desde el 6 de enero de 2027: sentadilla con barra olímpica en los soportes
     if(i.dow===1&&dnum(d)>=BARRA_LIBRE){
       ej=ej.map(e=>e.id==="sq"?{...e,id:"bsq",n:"Sentadilla con barra libre en los soportes"}:e);
