@@ -253,7 +253,7 @@ const SESIONES = {
     {id:"rope",n:"Comba",s:5,r:"1 min"},
     {id:"pogo",n:"Saltitos de tobillo (pogos)",s:3,r:"15"},
     {id:"appr",n:"Saltos con carrera al 80-90 %, cuidando el último paso",r:"6-8 saltos"},
-    {id:"pskip",n:"Skipping en altura (power skips): rodilla arriba y brazo contrario arriba",s:3,r:"6/pierna"},
+    {id:"slknee",n:"Salto a una pierna en el sitio: impulso con una pierna, rodilla contraria arriba y brazo contrario arriba; cae con los dos pies",s:3,r:"5/pierna"},
     {id:"wall",n:"Sentadilla en pared (tendón)",s:3,r:"45 s"}]},
   4:{t:"Pierna B · Unilateral + core",corto:"Pierna B",nota:"Curl nórdico: sujeta los talones bajo la barra del multipower puesta baja, con algo blando debajo de las rodillas. Baja lo más lento que puedas y al final apóyate con las manos. Los primeros días dejará agujetas fuertes: es normal.",ej:[
     {id:"cal",n:"Calentamiento dinámico (pestaña Estirar)",r:"10 min"},
@@ -306,7 +306,7 @@ const SESIONES2 = {
     {id:"appr",n:"Saltos con carrera al máximo",r:"6-8 saltos"},
     {id:"slappr",n:"Saltos con carrera corta de 3 pasos, batiendo con una pierna",s:3,r:"3/pierna"},
     {id:"skater",n:"Saltos laterales de patinador: salta de lado a la otra pierna y aguanta la caída 1 s",s:3,r:"6/pierna"},
-    {id:"pskip",n:"Skipping en altura (power skips)",s:3,r:"6/pierna"}]},
+    {id:"slknee",n:"Salto a una pierna en el sitio, rodilla y brazo contrario arriba",s:3,r:"5/pierna"}]},
   4:{t:"Pierna B · Potencia unilateral + core",corto:"Pierna B",nota:"Cargada: aprende primero con poco peso. Jump shrug (semanas 17-20), clean pull (21-24) y después hang power clean. Busca velocidad, no peso. Peso muerto convencional e hip thrust se alternan cada semana.",ej:[
     {id:"cal",n:"Calentamiento dinámico (pestaña Estirar)",r:"10 min"},
     {id:"slbox",n:"Salto a cajón bajo (~30 cm) a una pierna, cae encima y baja andando",s:3,r:"4/pierna"},
@@ -510,7 +510,7 @@ Object.assign(FIG,{
   skater:{h:[58,22],p:'<path d="M20 62 Q34 40 48 62" class="ar"/><path d="M44 58 L48 62 L49 56" class="ar2"/>',s:[["f",56,48,46,60,36,66],["n",56,48,58,30],["hi",56,48,66,60],["n",66,60,64,74],["n",58,30,48,40,46,46],["n",58,30,68,38,72,44]]},
   wheel:{h:[84,46],p:'<circle cx="94" cy="70" r="5" class="plc"/>',s:[["n",40,72,24,73],["n",40,72,50,58],["hi",50,58,78,52],["n",78,52,86,60,93,68]]}
 });
-const ALIAS={cpull:"jshrug",cal:"skip",hoop:"appr",j2:"appr",j1:"slhop",sqt:"sq",isobulg:"bulg",pskip:"skip",stepx:"step",mates:"appr",slappr:"slhop",slbox:"box"};
+const ALIAS={cpull:"jshrug",cal:"skip",hoop:"appr",j2:"appr",j1:"slhop",sqt:"sq",isobulg:"bulg",slknee:"skip",stepx:"step",mates:"appr",slappr:"slhop",slbox:"box"};
 function fig(id){const f=FIG[id]||FIG[ALIAS[id]];if(!f)return "";
   const orden={f:0,n:1,hi:2};
   const segs=f.s.slice().sort((a,b)=>orden[a[0]]-orden[b[0]]).map(([c,...xy])=>{let pts="";for(let i=0;i<xy.length;i+=2)pts+=xy[i]+","+xy[i+1]+" ";return `<polyline points="${pts.trim()}" class="${c}"/>`}).join("");
